@@ -1,0 +1,68 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"link\">Log in here</a>",
+      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "Share on Facebook",
+        "share_on_twitter": "Tweet on Twitter",
+        "share_on_pinterest": "Pin on Pinterest"
+      }
+    },
+    "continue_shopping": "Continue shopping",
+    "search": "Search"
+  },
+  "sections": {
+    "header": {
+      "announcement": "Announcement",
+      "menu": "Menu",
+      "cart_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "search": "Search our store"
+    },
+    "footer": {
+      "payment_methods": "Payment methods"
+    },
+    "featured_collection": {
+      "view_all": "View all",
+      "add_to_cart": "Add to cart"
+    },
+    "cart_drawer": {
+      "title": "Your Cart",
+      "checkout": "Checkout",
+      "empty": "Your cart is empty",
+      "free_shipping_progress": "You are {{ amount }} away from free shipping!",
+      "free_shipping_reached": "You've unlocked free shipping!",
+      "upsell_title": "Frequently Bought Together"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "inventory_in_stock": "In Stock",
+      "inventory_low_stock": "Low Stock - Only {{ count }} left!",
+      "inventory_out_of_stock": "Out of Stock",
+      "delivery_eta": "Estimated Delivery: {{ date }}",
+      "specifications": "Technical Specs",
+      "warranty": "Warranty & Safety"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping Cart",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout"
+    }
+  }
+}

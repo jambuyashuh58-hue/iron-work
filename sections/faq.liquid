@@ -1,0 +1,50 @@
+<section class="faq container">
+  <h2 class="text-center">{{ section.settings.title }}</h2>
+  <div class="faq__list">
+    {% for block in section.blocks %}
+      <details class="faq__item">
+        <summary class="faq__question">{{ block.settings.question }}</summary>
+        <div class="faq__answer">{{ block.settings.answer }}</div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .faq { padding: var(--spacing-lg) 0; }
+  .faq__list { max-width: 800px; margin: 0 auto; }
+  .faq__item { border-bottom: 1px solid #ddd; padding: 15px 0; }
+  .faq__question { font-weight: bold; cursor: pointer; list-style: none; position: relative; padding-right: 20px; }
+  .faq__question::after { content: '+'; position: absolute; right: 0; }
+  .faq__item[open] .faq__question::after { content: '-'; }
+  .faq__answer { padding-top: 10px; color: #555; }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ"
+    }
+  ]
+}
+{% endschema %}

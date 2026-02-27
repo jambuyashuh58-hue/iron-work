@@ -1,0 +1,13 @@
+{%- liquid
+  assign lead_time = product.metafields.product.custom.delivery_lead_time_days | default: 3
+  assign handling_days = 1
+  assign total_days = lead_time | plus: handling_days
+  assign delivery_date = 'now' | date: '%s' | plus: 86400 | times: total_days | date: '%b %d, %Y'
+-%}
+
+<div class="shipping-cutoff">
+  <p class="shipping-cutoff__text">
+    {{ 'products.product.delivery_eta' | t: date: delivery_date }}
+  </p>
+  <p class="shipping-cutoff__subtext">Order within the next 4 hours for today's dispatch.</p>
+</div>

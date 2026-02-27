@@ -1,0 +1,11 @@
+<div class="rating">
+  {% for i in (1..5) %}
+    <span class="star">★</span>
+  {% endfor %}
+  <span class="rating-count">(12 Reviews)</span>
+</div>
+
+<style>
+  .star { color: #ffc107; font-size: 1.2rem; }
+  .rating-count { font-size: 0.8rem; color: #666; margin-left: 5px; }
+</style>

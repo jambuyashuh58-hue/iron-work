@@ -1,0 +1,46 @@
+<section class="rich-text container text-center">
+  <h2>{{ section.settings.title }}</h2>
+  <div class="rich-text__content">
+    {{ section.settings.text }}
+  </div>
+  {% if section.settings.button_label != blank %}
+    <a href="{{ section.settings.button_link }}" class="button button--primary mt-4">
+      {{ section.settings.button_label }}
+    </a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Rich Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Our Mission"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>We provide the highest quality tools for the hardest working people.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+<section class="newsletter container text-center">
+  <h2>{{ section.settings.title }}</h2>
+  <p>{{ section.settings.text }}</p>
+  {% form 'customer', class: 'newsletter-form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form__field">
+      <input type="email" name="contact[email]" placeholder="Email Address" required>
+      <button type="submit" class="button button--primary">Subscribe</button>
+    </div>
+  {% endform %}
+</section>
+
+<style>
+  .newsletter {
+    background: #f4f4f4;
+    padding: var(--spacing-lg) 0;
+    margin: var(--spacing-lg) 0;
+  }
+  .newsletter-form__field {
+    display: flex;
+    max-width: 500px;
+    margin: 20px auto;
+    gap: 10px;
+  }
+  .newsletter-form__field input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Join the Crew"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Get 10% off your first order."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

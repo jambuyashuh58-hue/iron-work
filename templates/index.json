@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Free Shipping on orders over ₹5000 | COD Available"
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "Heavy Duty Tools for Professionals",
+        "text": "Built to last. Engineered for performance. Get the job done right with IronWorks Pro.",
+        "button_label": "Shop All Tools",
+        "button_link": "/collections/all"
+      }
+    },
+    "usp-bar": {
+      "type": "usp-bar",
+      "settings": {}
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Top Sellers",
+        "collection": "all"
+      }
+    },
+    "guarantees": {
+      "type": "guarantees",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Join the Crew",
+        "text": "Get 10% off your first order and stay updated on new arrivals."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "usp-bar",
+    "featured-collection",
+    "guarantees",
+    "newsletter"
+  ]
+}

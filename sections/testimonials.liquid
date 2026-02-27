@@ -1,0 +1,27 @@
+<section class="testimonials container">
+  <h2 class="text-center">What the Crew Says</h2>
+  <div class="testimonials__slider">
+    <div class="testimonial">
+      <p>"The IronWorks impact driver hasn't failed me in 2 years of daily site use. Best investment I've made."</p>
+      <cite>- Rajesh K., Electrical Contractor</cite>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials { padding: var(--spacing-lg) 0; background: #141B2D; color: white; }
+  .testimonial { max-width: 800px; margin: 0 auto; text-align: center; font-style: italic; font-size: 1.25rem; }
+  .testimonial cite { display: block; margin-top: 20px; font-style: normal; font-weight: bold; color: var(--color-primary); }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

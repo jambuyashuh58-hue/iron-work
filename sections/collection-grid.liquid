@@ -1,0 +1,53 @@
+<section class="collection-grid container">
+  <div class="collection-header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection-description">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+
+  <div class="collection-main">
+    <aside class="collection-filters">
+      <!-- Simple Filter Placeholder -->
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <h4>Price</h4>
+        <input type="range" min="0" max="10000">
+      </div>
+    </aside>
+
+    <div class="collection-products">
+      <div class="product-grid">
+        {% for product in collection.products %}
+          <div class="product-card">
+            <a href="{{ product.url }}">
+              <div class="product-card__image">
+                {{ product.featured_image | image_url: width: 500 | image_tag }}
+              </div>
+              <h3>{{ product.title }}</h3>
+              {% render 'price', product: product %}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    }
+  ]
+}
+{% endschema %}

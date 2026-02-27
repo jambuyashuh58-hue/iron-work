@@ -1,0 +1,52 @@
+<header class="header">
+  <div class="container header__inner">
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo | image_url: width: settings.logo_width }}" 
+               alt="{{ shop.name }}"
+               width="{{ settings.logo_width }}"
+               height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}">
+        {%- else -%}
+          <span class="h2">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="header__nav desktop-only">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>
+              {{ link.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="header__icon">
+        {% render 'icon-search' %}
+      </a>
+      <a href="{{ routes.cart_url }}" class="header__icon" data-cart-toggle>
+        {% render 'icon-cart' %}
+        <span class="cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    }
+  ]
+}
+{% endschema %}

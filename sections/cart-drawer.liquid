@@ -1,0 +1,71 @@
+<div class="cart-drawer">
+  <div class="cart-drawer__header">
+    <h2 class="h3">{{ 'sections.cart_drawer.title' | t }}</h2>
+    <button class="cart-drawer__close">{% render 'icon-close' %}</button>
+  </div>
+
+  <div class="cart-drawer__inner">
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__shipping-progress">
+        {% assign threshold = settings.free_shipping_threshold | times: 100 %}
+        {% if cart.total_price < threshold %}
+          {% assign remaining = threshold | minus: cart.total_price | money %}
+          <p>{{ 'sections.cart_drawer.free_shipping_progress' | t: amount: remaining }}</p>
+        {% else %}
+          <p>{{ 'sections.cart_drawer.free_shipping_reached' | t }}</p>
+        {% endif %}
+        <div class="progress-bar">
+          <div class="progress-bar__fill" 
+               data-total="{{ cart.total_price }}" 
+               data-threshold="{{ threshold }}"></div>
+        </div>
+      </div>
+
+      <div class="cart-drawer__items">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <div class="cart-item__image">
+              {{ item.image | image_url: width: 100 | image_tag }}
+            </div>
+            <div class="cart-item__info">
+              <h3>{{ item.product.title }}</h3>
+              <p>{{ item.variant.title }}</p>
+              <p>{{ item.final_price | money }}</p>
+              <div class="quantity-selector">
+                <input type="number" value="{{ item.quantity }}" min="0" data-id="{{ item.key }}">
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <a href="/checkout" class="button button--primary w-full">
+          {{ 'sections.cart_drawer.checkout' | t }}
+        </a>
+        
+        {% if settings.show_cod_badge %}
+          <div class="trust-badges">
+            {% render 'trust-badges' %}
+          </div>
+        {% endif %}
+
+        {% if settings.whatsapp_number != blank %}
+          <a href="https://wa.me/{{ settings.whatsapp_number }}" class="whatsapp-link">
+            Need help? Chat with us
+          </a>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="cart-drawer__empty">
+        <p>{{ 'sections.cart_drawer.empty' | t }}</p>
+        <a href="/collections/all" class="button button--secondary">Shop Now</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+<div class="cart-drawer-overlay"></div>

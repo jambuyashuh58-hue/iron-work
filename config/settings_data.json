@@ -1,0 +1,18 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Free Shipping on orders over ₹5000 | COD Available"
+        }
+      }
+    },
+    "settings": {
+      "color_primary": "#F27D26",
+      "color_secondary": "#141B2D",
+      "free_shipping_threshold": 5000,
+      "show_cod_badge": true
+    }
+  }
+}

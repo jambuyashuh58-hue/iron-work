@@ -1,0 +1,19 @@
+{%- if product.available == false -%}
+  <span class="badge badge--sold-out">Sold Out</span>
+{%- elsif product.compare_at_price > product.price -%}
+  <span class="badge badge--sale">Sale</span>
+{%- endif -%}
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 5px;
+  }
+  .badge--sold-out { background: #eee; color: #666; }
+  .badge--sale { background: var(--color-primary); color: white; }
+</style>

@@ -1,0 +1,58 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <h1 class="hero__title">{{ section.settings.title }}</h1>
+      <p class="hero__text">{{ section.settings.text }}</p>
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="button button--primary">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  {% if section.settings.image != blank %}
+    <div class="hero__image">
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', class: 'hero__img' }}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Heavy Duty Tools"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Built to last."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

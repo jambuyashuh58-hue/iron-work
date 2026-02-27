@@ -1,0 +1,37 @@
+{%- liquid
+  if product.title
+    assign compare_at_price = product.compare_at_price
+    assign price = product.price
+    assign available = product.available
+    assign variant = product.selected_or_first_available_variant
+  else
+    assign compare_at_price = 1999
+    assign price = 1499
+    assign available = true
+  endif
+
+  assign money_price = price | money
+-%}
+
+<div class="price {% if compare_at_price > price %} price--on-sale {% endif %}">
+  <div class="price__container">
+    <div class="price__regular">
+      <span class="visually-hidden">Regular price</span>
+      <span class="price-item price-item--regular">
+        {{ money_price }}
+      </span>
+    </div>
+    <div class="price__sale">
+      <span class="visually-hidden">Sale price</span>
+      <span class="price-item price-item--sale">
+        {{ money_price }}
+      </span>
+      {% if compare_at_price > price %}
+        <span class="visually-hidden">Original price</span>
+        <s class="price-item price-item--regular">
+          {{ compare_at_price | money }}
+        </s>
+      {% endif %}
+    </div>
+  </div>
+</div>

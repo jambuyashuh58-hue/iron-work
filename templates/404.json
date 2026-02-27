@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "404 - Page Not Found",
+        "text": "The page you are looking for does not exist."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

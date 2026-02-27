@@ -1,0 +1,42 @@
+<section class="guarantees container">
+  <div class="guarantees__grid">
+    <div class="guarantee-item">
+      <div class="guarantee-icon">🛠️</div>
+      <h3>Industrial Grade</h3>
+      <p>Tested for the toughest environments.</p>
+    </div>
+    <div class="guarantee-item">
+      <div class="guarantee-icon">📦</div>
+      <h3>Secure Packing</h3>
+      <p>Zero-damage delivery guarantee.</p>
+    </div>
+    <div class="guarantee-item">
+      <div class="guarantee-icon">📞</div>
+      <h3>Expert Support</h3>
+      <p>Talk to real engineers, not bots.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guarantees { padding: var(--spacing-lg) 0; }
+  .guarantees__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    text-align: center;
+  }
+  .guarantee-icon { font-size: 2.5rem; margin-bottom: 10px; }
+</style>
+
+{% schema %}
+{
+  "name": "Guarantees",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Guarantees"
+    }
+  ]
+}
+{% endschema %}

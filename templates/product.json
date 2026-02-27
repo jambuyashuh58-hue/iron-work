@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-main",
+      "settings": {
+        "show_inventory": true,
+        "show_delivery_eta": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "title": "You May Also Need"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

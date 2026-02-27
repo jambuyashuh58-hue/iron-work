@@ -1,0 +1,25 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign inventory_quantity = current_variant.inventory_quantity
+  assign inventory_policy = current_variant.inventory_policy
+-%}
+
+<div class="inventory-status 
+  {% if inventory_quantity > 10 %}inventory-status--in-stock
+  {% elsif inventory_quantity > 0 %}inventory-status--low-stock
+  {% else %}inventory-status--out-of-stock{% endif %}">
+  
+  <span class="inventory-status__dot"></span>
+  
+  {% if inventory_quantity > 10 %}
+    {{ 'products.product.inventory_in_stock' | t }}
+  {% elsif inventory_quantity > 0 %}
+    {{ 'products.product.inventory_low_stock' | t: count: inventory_quantity }}
+  {% else %}
+    {% if inventory_policy == 'continue' %}
+      Available for Pre-order
+    {% else %}
+      {{ 'products.product.inventory_out_of_stock' | t }}
+    {% endif %}
+  {% endif %}
+</div>
